@@ -1,535 +1,535 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="generator" content="WordCraft">
-<title></title>
-<style>
-body{font-family:Aptos,Calibri,'Segoe UI',Arial,sans-serif;font-size:12pt;line-height:1.15;max-width:48em;margin:2em auto;padding:0 1em}
-table{border-collapse:collapse;margin:0.5em 0}
-blockquote{margin:0.5em 2em;font-style:italic;color:#404040}
-pre{background:#f5f5f5;padding:0.5em;font-family:'Courier New',monospace;font-size:10pt}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Lectio</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --veil: #fffdf8;
+      --surface: #ffffff;
+      --surface-2: #f2ece0;
+      --ink: #1f1b16;
+      --ink-2: #4a4238;
+      --muted: #7c7265;
+      --brand: #5b1d24;
+      --on-brand: #fffdf8;
+      --gold: #a67c2e;
+      --border: #dfd5c3;
+      --divider: #ebe3d5;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 14px 24px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; gap: 6px;
+      height: 52px; padding: 0 8px;
+      background: var(--veil); border-bottom: 1px solid var(--divider);
+    }
+    .topbar button {
+      background: none; border: 0; color: var(--ink); font-size: 16px;
+      min-width: 40px; height: 40px; cursor: pointer; border-radius: 10px;
+    }
+    .topbar h1 { flex: 1; margin: 0; text-align: center; font-size: 16px; font-weight: 600; }
+    .hero {
+      background: var(--veil); border-radius: 18px; padding: 22px 18px;
+      text-align: center; margin-bottom: 14px; border: 1px solid var(--divider);
+    }
+    .cross { color: var(--gold); font-size: 24px; }
+    .hero h2 { margin: 4px 0; font-family: var(--serif); font-size: 38px; color: var(--brand); }
+    .hero p { margin: 0; font-family: var(--serif); color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+    .today {
+      background: var(--brand); color: var(--on-brand); border-radius: 18px;
+      padding: 20px; cursor: pointer; border: 0; width: 100%; text-align: left;
+    }
+    .today .kicker { color: #e8c984; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; }
+    .today .ref { font-family: var(--serif); font-size: 28px; font-weight: 700; margin: 6px 0 4px; }
+    .today .lit { font-family: var(--serif); opacity: 0.9; font-size: 15px; }
+    .row-link {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--veil); border: 1px solid var(--divider); border-radius: 14px;
+      padding: 14px 16px; margin-top: 10px; font-family: var(--serif);
+      font-weight: 700; color: var(--brand); cursor: pointer; width: 100%; text-align: left; font-size: 16px;
+    }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .search-box { display: flex; gap: 8px; margin-top: 10px; }
+    .search-box input, textarea, input[type="text"], input[type="password"] {
+      width: 100%; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); font-family: var(--serif); font-size: 16px;
+    }
+    .btn {
+      background: var(--brand); color: var(--on-brand); border: 0; border-radius: 12px;
+      padding: 12px 16px; font-weight: 600; cursor: pointer; font-size: 15px;
+    }
+    .btn:disabled { opacity: 0.55; cursor: default; }
+    .btn.secondary { background: var(--surface-2); color: var(--brand); border: 1px solid var(--border); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      background: var(--veil); border: 1px solid var(--border); color: var(--ink-2);
+      border-radius: 20px; padding: 7px 13px; font-size: 14px; cursor: pointer;
+    }
+    .chip.active { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+    .section-title { font-family: var(--serif); font-size: 20px; margin: 24px 0 10px; }
+    .card {
+      background: var(--veil); border: 1px solid var(--divider); border-radius: 16px;
+      padding: 16px; margin-bottom: 10px; cursor: pointer;
+    }
+    .card .ref { color: var(--brand); font-size: 13px; font-weight: 700; }
+    .card .title { font-family: var(--serif); font-size: 18px; margin: 4px 0; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    @media (max-width: 600px) { .cols { grid-template-columns: 1fr; } }
+    .col-label { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 1.1px; margin-bottom: 6px; }
+    .note-item { background: var(--surface-2); border-radius: 10px; padding: 10px; margin-bottom: 8px; font-family: var(--serif); font-size: 14px; }
+    .status-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; margin-bottom: 8px;
+    }
+    .status-ok { background: #e6f2e8; color: #245c30; }
+    .status-off { background: #f5e6e0; color: #7a2e22; }
+    .actionbar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      display: flex; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: var(--surface); border-top: 1px solid var(--divider);
+    }
+    .actionbar .btn { flex: 1; }
+    .toast {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(76px + env(safe-area-inset-bottom));
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 20px; font-size: 14px;
+      z-index: 30;
+    }
+    .md-body { font-family: var(--serif); font-size: 16px; line-height: 1.6; color: var(--ink); }
+    .md-body h1, .md-body h2, .md-body h3 { color: var(--brand); margin: 16px 0 8px; line-height: 1.3; }
+    .md-body h1 { font-size: 22px; }
+    .md-body h2 { font-size: 18px; border-bottom: 1px solid var(--divider); padding-bottom: 4px; }
+    .md-body h3 { font-size: 16px; color: var(--gold); }
+    .md-body blockquote {
+      margin: 10px 0; padding: 10px 14px; border-left: 3px solid var(--gold);
+      background: var(--surface-2); border-radius: 0 10px 10px 0; font-style: italic;
+    }
+    .md-body p { margin: 8px 0; }
+  </style>
 </head>
 <body>
-<p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang=&quot;it&quot;&gt;</p>
-<p>&lt;head&gt;</p>
-<p> &nbsp;&lt;meta charset=&quot;utf-8&quot; /&gt;</p>
-<p> &nbsp;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot; /&gt;</p>
-<p> &nbsp;&lt;meta name=&quot;apple-mobile-web-app-capable&quot; content=&quot;yes&quot; /&gt;</p>
-<p> &nbsp;&lt;meta name=&quot;apple-mobile-web-app-status-bar-style&quot; content=&quot;default&quot; /&gt;</p>
-<p> &nbsp;&lt;title&gt;Lectio&lt;/title&gt;</p>
-<p> &nbsp;&lt;style&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;:root {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--bg: #f6f1e7;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--veil: #fffdf8;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--surface: #ffffff;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--surface-2: #f2ece0;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--ink: #1f1b16;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--ink-2: #4a4238;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--muted: #7c7265;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--brand: #5b1d24;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--on-brand: #fffdf8;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--gold: #a67c2e;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--border: #dfd5c3;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--divider: #ebe3d5;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--serif: Georgia, &quot;Times New Roman&quot;, serif;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;* { box-sizing: border-box; }</p>
-<p> &nbsp;&nbsp;&nbsp;body {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;margin: 0;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background: var(--bg);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color: var(--ink);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;padding-bottom: calc(88px + env(safe-area-inset-bottom));</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.wrap { max-width: 720px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 14px 24px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.topbar {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;position: sticky; top: 0; z-index: 10;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;display: flex; align-items: center; gap: 6px;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;height: 52px; padding: 0 8px;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background: var(--veil); border-bottom: 1px solid var(--divider);</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.topbar button {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background: none; border: 0; color: var(--ink); font-size: 16px;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;min-width: 40px; height: 40px; cursor: pointer; border-radius: 10px;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.topbar h1 { flex: 1; margin: 0; text-align: center; font-size: 16px; font-weight: 600; }</p>
-<p> &nbsp;&nbsp;&nbsp;.hero {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background: var(--veil); border-radius: 18px; padding: 22px 18px;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text-align: center; margin-bottom: 14px; border: 1px solid var(--divider);</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.cross { color: var(--gold); font-size: 24px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.hero h2 { margin: 4px 0; font-family: var(--serif); font-size: 38px; color: var(--brand); }</p>
-<p> &nbsp;&nbsp;&nbsp;.hero p { margin: 0; font-family: var(--serif); color: var(--ink-2); font-size: 15px; line-height: 1.45; }</p>
-<p> &nbsp;&nbsp;&nbsp;.today {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background: var(--brand); color: var(--on-brand); border-radius: 18px;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;padding: 20px; cursor: pointer; border: 0; width: 100%; text-align: left;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.today .kicker { color: #e8c984; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.today .ref { font-family: var(--serif); font-size: 28px; font-weight: 700; margin: 6px 0 4px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.today .lit { font-family: var(--serif); opacity: 0.9; font-size: 15px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.row-link {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;display: flex; align-items: center; justify-content: space-between;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background: var(--veil); border: 1px solid var(--divider); border-radius: 14px;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;padding: 14px 16px; margin-top: 10px; font-family: var(--serif);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;font-weight: 700; color: var(--brand); cursor: pointer; width: 100%; text-align: left; font-size: 16px;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.search-box { display: flex; gap: 8px; margin-top: 10px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.search-box input, textarea, input[type=&quot;text&quot;], input[type=&quot;password&quot;] {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;width: 100%; padding: 12px 14px; border-radius: 14px;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;border: 1px solid var(--border); background: var(--surface);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color: var(--ink); font-family: var(--serif); font-size: 16px;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.btn {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background: var(--brand); color: var(--on-brand); border: 0; border-radius: 12px;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;padding: 12px 16px; font-weight: 600; cursor: pointer; font-size: 15px;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.btn:disabled { opacity: 0.55; cursor: default; }</p>
-<p> &nbsp;&nbsp;&nbsp;.btn.secondary { background: var(--surface-2); color: var(--brand); border: 1px solid var(--border); }</p>
-<p> &nbsp;&nbsp;&nbsp;.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.chip {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background: var(--veil); border: 1px solid var(--border); color: var(--ink-2);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;border-radius: 20px; padding: 7px 13px; font-size: 14px; cursor: pointer;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.chip.active { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }</p>
-<p> &nbsp;&nbsp;&nbsp;.section-title { font-family: var(--serif); font-size: 20px; margin: 24px 0 10px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.card {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background: var(--veil); border: 1px solid var(--divider); border-radius: 16px;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;padding: 16px; margin-bottom: 10px; cursor: pointer;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.card .ref { color: var(--brand); font-size: 13px; font-weight: 700; }</p>
-<p> &nbsp;&nbsp;&nbsp;.card .title { font-family: var(--serif); font-size: 18px; margin: 4px 0; }</p>
-<p> &nbsp;&nbsp;&nbsp;.muted { color: var(--muted); font-size: 13px; line-height: 1.45; }</p>
-<p> &nbsp;&nbsp;&nbsp;.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }</p>
-<p> &nbsp;&nbsp;&nbsp;@media (max-width: 600px) { .cols { grid-template-columns: 1fr; } }</p>
-<p> &nbsp;&nbsp;&nbsp;.col-label { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 1.1px; margin-bottom: 6px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.note-item { background: var(--surface-2); border-radius: 10px; padding: 10px; margin-bottom: 8px; font-family: var(--serif); font-size: 14px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.status-badge {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;display: inline-block; padding: 4px 10px; border-radius: 999px;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;font-size: 12px; font-weight: 600; margin-bottom: 8px;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.status-ok { background: #e6f2e8; color: #245c30; }</p>
-<p> &nbsp;&nbsp;&nbsp;.status-off { background: #f5e6e0; color: #7a2e22; }</p>
-<p> &nbsp;&nbsp;&nbsp;.actionbar {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;position: fixed; left: 0; right: 0; bottom: 0;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;display: flex; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background: var(--surface); border-top: 1px solid var(--divider);</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.actionbar .btn { flex: 1; }</p>
-<p> &nbsp;&nbsp;&nbsp;.toast {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;position: fixed; left: 50%; transform: translateX(-50%);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bottom: calc(76px + env(safe-area-inset-bottom));</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 20px; font-size: 14px;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;z-index: 30;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.md-body { font-family: var(--serif); font-size: 16px; line-height: 1.6; color: var(--ink); }</p>
-<p> &nbsp;&nbsp;&nbsp;.md-body h1, .md-body h2, .md-body h3 { color: var(--brand); margin: 16px 0 8px; line-height: 1.3; }</p>
-<p> &nbsp;&nbsp;&nbsp;.md-body h1 { font-size: 22px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.md-body h2 { font-size: 18px; border-bottom: 1px solid var(--divider); padding-bottom: 4px; }</p>
-<p> &nbsp;&nbsp;&nbsp;.md-body h3 { font-size: 16px; color: var(--gold); }</p>
-<p> &nbsp;&nbsp;&nbsp;.md-body blockquote {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;margin: 10px 0; padding: 10px 14px; border-left: 3px solid var(--gold);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background: var(--surface-2); border-radius: 0 10px 10px 0; font-style: italic;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;.md-body p { margin: 8px 0; }</p>
-<p> &nbsp;&lt;/style&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p> &nbsp;&lt;div class=&quot;topbar&quot; id=&quot;topbar&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&lt;button id=&quot;backBtn&quot; aria-label=&quot;Indietro&quot;&gt;‹&lt;/button&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&lt;h1 id=&quot;topTitle&quot;&gt;Lectio&lt;/h1&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&lt;button id=&quot;settingsBtn&quot; title=&quot;Chiave AI&quot; style=&quot;font-size:15px;&quot;&gt;⚙️&lt;/button&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&lt;button id=&quot;exportJsonBtn&quot; title=&quot;Backup JSON&quot; style=&quot;font-size:12px;min-width:auto;padding:0 6px;&quot;&gt;Backup&lt;/button&gt;</p>
-<p> &nbsp;&lt;/div&gt;</p>
-<p>&nbsp;</p>
-<p> &nbsp;&lt;main class=&quot;wrap&quot; id=&quot;app&quot;&gt;&lt;/main&gt;</p>
-<p> &nbsp;&lt;div class=&quot;actionbar&quot; id=&quot;actionbar&quot; style=&quot;display:none;&quot;&gt;&lt;/div&gt;</p>
-<p> &nbsp;&lt;div class=&quot;toast&quot; id=&quot;toast&quot; style=&quot;display:none;&quot;&gt;&lt;/div&gt;</p>
-<p>&nbsp;</p>
-<p> &nbsp;&lt;script&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;const STORAGE_KEY = &quot;lectio_local_v2&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;const API_KEY_STORAGE = &quot;lectio_gemini_key&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;const ESEMPI = [&quot;Lc 10,25-37&quot;, &quot;Gv 3,16-21&quot;, &quot;Mt 5,1-12&quot;, &quot;Mc 1,14-20&quot;];</p>
-<p> &nbsp;&nbsp;&nbsp;const LIBRI = { 0: &quot;Tutti&quot;, 1: &quot;Matteo&quot;, 2: &quot;Marco&quot;, 3: &quot;Luca&quot;, 4: &quot;Giovanni&quot; };</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;const SEED = {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;oggi: {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;riferimento: &quot;Lc 10,25-37&quot;,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;liturgia: &quot;Parabola del buon Samaritano (esempio iniziale)&quot;,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studio_id: &quot;seed-lc-10&quot;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studi: [</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id: &quot;seed-lc-10&quot;,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;libro: 3,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;riferimento: &quot;Lc 10,25-37&quot;,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;titolo: &quot;Il buon Samaritano: chi è il mio prossimo?&quot;,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;created_at: &quot;2026-12-30&quot;,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vangelo: &quot;Un dottore della Legge si alzò per metterlo alla prova... «Va' e anche tu fa' così».&quot;,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;testo: &quot;# Lc 10,25-37 — Il buon Samaritano\n\n## Contesto\nDialogo in Luca sulla vita eterna e sul comandamento dell'amore.\n\n## Esegesi\nIl Samaritano non risponde alla domanda teorica («chi è?»), ma ribalta la prospettiva: «farsi prossimo».&quot;,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;note: [{ id: &quot;n1&quot;, created_at: &quot;2026-12-30&quot;, testo: &quot;Nota personale: fermarsi davanti a chi è ferito sulla strada.&quot; }]</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]</p>
-<p> &nbsp;&nbsp;&nbsp;};</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;function loadState() {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const raw = localStorage.getItem(STORAGE_KEY);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (!raw) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED));</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return structuredClone(SEED);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return JSON.parse(raw);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} catch {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return structuredClone(SEED);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;let state = loadState();</p>
-<p> &nbsp;&nbsp;&nbsp;let route = { view: &quot;home&quot;, params: {} };</p>
-<p> &nbsp;&nbsp;&nbsp;let historyStack = [];</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;function getApiKey() { return (localStorage.getItem(API_KEY_STORAGE) || &quot;&quot;).trim(); }</p>
-<p> &nbsp;&nbsp;&nbsp;function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;function toast(msg) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const el = document.getElementById(&quot;toast&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;el.textContent = msg;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;el.style.display = &quot;block&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clearTimeout(toast._t);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;toast._t = setTimeout(() =&gt; (el.style.display = &quot;none&quot;), 2400);</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;function navigate(view, params = {}, push = true) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (push) historyStack.push(route);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;route = { view, params };</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;render();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;window.scrollTo(0, 0);</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;document.getElementById(&quot;backBtn&quot;).onclick = () =&gt; {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (historyStack.length) { route = historyStack.pop(); render(); }</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else { navigate(&quot;home&quot;, {}, false); }</p>
-<p> &nbsp;&nbsp;&nbsp;};</p>
-<p> &nbsp;&nbsp;&nbsp;document.getElementById(&quot;settingsBtn&quot;).onclick = () =&gt; navigate(&quot;settings&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;document.getElementById(&quot;exportJsonBtn&quot;).onclick = () =&gt; {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const blob = new Blob([JSON.stringify(state, null, 2)], { type: &quot;application/json&quot; });</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const url = URL.createObjectURL(blob);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const a = document.createElement(&quot;a&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.href = url; a.download = &quot;lectio-backup.json&quot;; a.click();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;URL.revokeObjectURL(url);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;toast(&quot;Backup JSON scaricato&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;};</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;function inferLibro(ref) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const s = (ref || &quot;&quot;).toLowerCase();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (s.startsWith(&quot;mt&quot;)) return 1;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (s.startsWith(&quot;mc&quot;)) return 2;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (s.startsWith(&quot;lc&quot;)) return 3;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (s.startsWith(&quot;gv&quot;) || s.startsWith(&quot;jn&quot;)) return 4;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 0;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;function renderMd(md) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const esc = (t) =&gt; t.replace(/&amp;/g,&quot;&amp;amp;&quot;).replace(/&lt;/g,&quot;&amp;lt;&quot;).replace(/&gt;/g,&quot;&amp;gt;&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return esc(md || &quot;&quot;).split(&quot;\n&quot;).map(line =&gt; {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (line.startsWith(&quot;### &quot;)) return `&lt;h3&gt;${line.slice(4)}&lt;/h3&gt;`;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (line.startsWith(&quot;## &quot;)) return `&lt;h2&gt;${line.slice(3)}&lt;/h2&gt;`;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (line.startsWith(&quot;# &quot;)) return `&lt;h1&gt;${line.slice(2)}&lt;/h1&gt;`;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (line.startsWith(&quot;&gt; &quot;)) return `&lt;blockquote&gt;${line.slice(2)}&lt;/blockquote&gt;`;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (!line.trim()) return &quot;&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return `&lt;p&gt;${line.replace(/\*\*(.+?)\*\*/g, &quot;&lt;strong&gt;$1&lt;/strong&gt;&quot;)}&lt;/p&gt;`;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}).join(&quot;&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;function getOrCreateStudio(refOrId) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;let studio = state.studi.find(s =&gt; s.id === refOrId || s.riferimento.toLowerCase() === (refOrId || &quot;&quot;).toLowerCase());</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (!studio) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studio = {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id: &quot;local-&quot; + Date.now(),</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;libro: inferLibro(refOrId),</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;riferimento: refOrId || &quot;Brano&quot;,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;titolo: `Studio su ${refOrId || &quot;Brano&quot;}`,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;created_at: new Date().toISOString().slice(0, 10),</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vangelo: &quot;&quot;,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;testo: `# ${refOrId}\n\nPremi **Genera studio con AI** qui sopra per preparare contesto, usanze giudaiche, esegesi, Padri, Santi e Papi.`,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;note: []</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;};</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;state.studi.unshift(studio);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;saveState();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return studio;</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;async function generateWithGemini(studio, btnEl) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const key = getApiKey();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (!key) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;toast(&quot;Inserisci prima la tua chiave API in ⚙️&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;navigate(&quot;settings&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;btnEl.disabled = true;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;btnEl.textContent = &quot;Sto preparando lo studio…&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const prompt = `Sei un biblista e patrologo cattolico. Prepara in italiano uno studio completo del brano evangelico &quot;${studio.riferimento}&quot; per la Lectio Divina.</p>
-<p>Usa esattamente questa struttura Markdown:</p>
-<p># ${studio.riferimento} — [Titolo breve del brano]</p>
-<p>&nbsp;</p>
-<p>## Testo del Vangelo</p>
-<p>&gt; [Riassunto fedele o citazione breve del brano]</p>
-<p>&nbsp;</p>
-<p>## Contesto e usanze giudaiche</p>
-<p>[Contesto storico, geografico e usanze del tempo]</p>
-<p>&nbsp;</p>
-<p>## Esegesi</p>
-<p>[Analisi del testo, parole chiave greche/ebraiche, messaggio centrale]</p>
-<p>&nbsp;</p>
-<p>## Padri, Santi e Papi</p>
-<p>[Commenti pertinenti di Padri della Chiesa, Santi o Papi]</p>
-<p>&nbsp;</p>
-<p>## Spunti per la meditazione</p>
-<p>[2-3 domande concrete per la vita quotidiana]`;</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const res = await fetch(</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;method: &quot;POST&quot;,</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (!res.ok) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const err = await res.json().catch(() =&gt; ({}));</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;throw new Error(err?.error?.message || `Errore API (${res.status})`);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const data = await res.json();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (!text) throw new Error(&quot;Risposta vuota dall'IA.&quot;);</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;studio.testo = text;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const firstH1 = text.split(&quot;\n&quot;).find(l =&gt; l.startsWith(&quot;# &quot;));</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (firstH1) studio.titolo = firstH1.slice(2).trim();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const quote = text.split(&quot;\n&quot;).find(l =&gt; l.startsWith(&quot;&gt; &quot;));</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (quote) studio.vangelo = quote.slice(2).trim();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;saveState();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;render();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;toast(&quot;Studio generato e salvato!&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} catch (e) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert(&quot;Impossibile generare lo studio: &quot; + e.message);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;btnEl.disabled = false;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;btnEl.textContent = &quot;✨ Genera studio con AI&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;function setActions(items) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const bar = document.getElementById(&quot;actionbar&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (!items || !items.length) { bar.style.display = &quot;none&quot;; return; }</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bar.style.display = &quot;flex&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bar.innerHTML = &quot;&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;items.forEach(it =&gt; {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const b = document.createElement(&quot;button&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b.className = &quot;btn&quot;; b.textContent = it.label; b.onclick = it.onClick;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bar.appendChild(b);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;function render() {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const app = document.getElementById(&quot;app&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const titleEl = document.getElementById(&quot;topTitle&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setActions(null);</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (route.view === &quot;settings&quot;) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;titleEl.textContent = &quot;Impostazioni AI&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const hasKey = !!getApiKey();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;app.innerHTML = `</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;card&quot; style=&quot;cursor:default;&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;span class=&quot;status-badge ${hasKey ? &quot;status-ok&quot; : &quot;status-off&quot;}&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${hasKey ? &quot;Chiave AI salvata sul telefono&quot; : &quot;Chiave AI non ancora inserita&quot;}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/span&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;title&quot;&gt;Chiave gratuita Google AI Studio (Gemini)&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p class=&quot;muted&quot;&gt;La chiave resta salvata &lt;strong&gt;solo&lt;/strong&gt; nella memoria di questo iPhone e serve a generare gli studi direttamente dal browser, senza server e senza abbonamenti.&lt;/p&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;input id=&quot;apiKeyInput&quot; type=&quot;password&quot; placeholder=&quot;Incolla qui la chiave (es. AIza...)&quot; value=&quot;${getApiKey()}&quot; style=&quot;margin:10px 0;&quot; /&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div style=&quot;display:flex;gap:8px;&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button class=&quot;btn&quot; id=&quot;saveKeyBtn&quot; style=&quot;flex:1;&quot;&gt;Salva chiave&lt;/button&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button class=&quot;btn secondary&quot; id=&quot;clearKeyBtn&quot;&gt;Rimuovi&lt;/button&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;card&quot; style=&quot;cursor:default;&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;title&quot;&gt;Come ottenerla in 1 minuto&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p class=&quot;muted&quot;&gt;1. Apri &lt;strong&gt;aistudio.google.com&lt;/strong&gt; con il tuo account Google.&lt;br&gt;2. Tocca &lt;strong&gt;Get API key&lt;/strong&gt; → &lt;strong&gt;Create API key&lt;/strong&gt;.&lt;br&gt;3. Copia il codice che inizia con &lt;code&gt;AIza...&lt;/code&gt; e incollalo qui sopra.&lt;/p&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById(&quot;saveKeyBtn&quot;).onclick = () =&gt; {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;localStorage.setItem(API_KEY_STORAGE, document.getElementById(&quot;apiKeyInput&quot;).value.trim());</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;toast(&quot;Chiave salvata in locale&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;render();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;};</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById(&quot;clearKeyBtn&quot;).onclick = () =&gt; {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;localStorage.removeItem(API_KEY_STORAGE);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;toast(&quot;Chiave rimossa&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;render();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;};</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (route.view === &quot;home&quot;) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;titleEl.textContent = &quot;Lectio&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const hasKey = !!getApiKey();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;app.innerHTML = `</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;hero&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;cross&quot;&gt;✠&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Lectio&lt;/h2&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Studio dei Vangeli con IA gratuita e archivio personale sul tuo iPhone&lt;/p&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${!hasKey ? `&lt;button class=&quot;row-link&quot; id=&quot;setupBanner&quot; style=&quot;background:#f5e6e0;border-color:#e2c6bb;&quot;&gt;&lt;span&gt;⚙️ Inserisci la chiave AI gratuita&lt;/span&gt;&lt;span&gt;›&lt;/span&gt;&lt;/button&gt;` : &quot;&quot;}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button class=&quot;today&quot; id=&quot;openToday&quot; style=&quot;margin-top:10px;&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;kicker&quot;&gt;VANGELO DI OGGI&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;ref&quot;&gt;${state.oggi.riferimento}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;lit&quot;&gt;${state.oggi.liturgia || &quot;&quot;}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/button&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button class=&quot;row-link&quot; id=&quot;goCommenti&quot;&gt;&lt;span&gt;Commento continuo ai Vangeli&lt;/span&gt;&lt;span&gt;›&lt;/span&gt;&lt;/button&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;pair&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button class=&quot;row-link&quot; id=&quot;goCalendario&quot;&gt;&lt;span&gt;Prossimi giorni&lt;/span&gt;&lt;/button&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button class=&quot;row-link&quot; id=&quot;goCerca&quot;&gt;&lt;span&gt;Cerca&lt;/span&gt;&lt;/button&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;section-title&quot;&gt;Apri o genera un nuovo brano&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;search-box&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;input id=&quot;refInput&quot; placeholder=&quot;Es. Lc 10,25-37&quot; /&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button class=&quot;btn&quot; id=&quot;refGo&quot;&gt;Apri&lt;/button&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;chips&quot;&gt;${ESEMPI.map(e =&gt; `&lt;button class=&quot;chip&quot; data-ex=&quot;${e}&quot;&gt;${e}&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;section-title&quot;&gt;Archivio (${state.studi.length})&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${state.studi.map(s =&gt; `</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;card&quot; data-id=&quot;${s.id}&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;ref&quot;&gt;${s.riferimento}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;title&quot;&gt;${s.titolo}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;muted&quot;&gt;${s.created_at} · ${s.note.length} note&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`).join(&quot;&quot;)}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (document.getElementById(&quot;setupBanner&quot;)) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById(&quot;setupBanner&quot;).onclick = () =&gt; navigate(&quot;settings&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById(&quot;openToday&quot;).onclick = () =&gt; navigate(&quot;studio&quot;, { id: state.oggi.studio_id });</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById(&quot;goCommenti&quot;).onclick = () =&gt; navigate(&quot;commenti&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById(&quot;goCalendario&quot;).onclick = () =&gt; navigate(&quot;calendario&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById(&quot;goCerca&quot;).onclick = () =&gt; navigate(&quot;cerca&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById(&quot;refGo&quot;).onclick = () =&gt; {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const v = document.getElementById(&quot;refInput&quot;).value.trim();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (v.length &gt;= 3) navigate(&quot;studio&quot;, { ref: v });</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;};</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;app.querySelectorAll(&quot;[data-ex]&quot;).forEach(el =&gt; el.onclick = () =&gt; {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById(&quot;refInput&quot;).value = el.dataset.ex;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;app.querySelectorAll(&quot;.card[data-id]&quot;).forEach(el =&gt; el.onclick = () =&gt; navigate(&quot;studio&quot;, { id: el.dataset.id }));</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (route.view === &quot;studio&quot;) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const s = getOrCreateStudio(route.params.id || route.params.ref);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;titleEl.textContent = s.riferimento;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;app.innerHTML = `</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;card&quot; style=&quot;cursor:default;&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div style=&quot;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;ref&quot;&gt;${s.riferimento} · ${s.created_at}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button class=&quot;btn&quot; id=&quot;genAiBtn&quot; style=&quot;padding:8px 14px;font-size:14px;&quot;&gt;✨ Genera studio con AI&lt;/button&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;md-body&quot;&gt;${renderMd(s.testo)}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;section-title&quot; style=&quot;font-size:16px;&quot;&gt;Le mie note&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div id=&quot;noteList&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${s.note.map(n =&gt; `&lt;div class=&quot;note-item&quot;&gt;&lt;div class=&quot;muted&quot;&gt;${n.created_at}&lt;/div&gt;&lt;div&gt;${n.testo}&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;) || '&lt;div class=&quot;muted&quot;&gt;Nessuna nota ancora.&lt;/div&gt;'}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div style=&quot;margin-top:10px;display:flex;gap:8px;&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;input id=&quot;noteInput&quot; type=&quot;text&quot; placeholder=&quot;Scrivi un commento...&quot; /&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button class=&quot;btn&quot; id=&quot;addNote&quot;&gt;Salva&lt;/button&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById(&quot;genAiBtn&quot;).onclick = (e) =&gt; generateWithGemini(s, e.currentTarget);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById(&quot;addNote&quot;).onclick = () =&gt; {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const inp = document.getElementById(&quot;noteInput&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const txt = inp.value.trim();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (!txt) return;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s.note.push({ id: &quot;n-&quot; + Date.now(), created_at: new Date().toISOString().slice(0, 10), testo: txt });</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;saveState(); render(); toast(&quot;Nota salvata&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;};</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setActions([</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ label: &quot;Copia&quot;, onClick: () =&gt; navigator.clipboard?.writeText(s.testo).then(() =&gt; toast(&quot;Copiato&quot;)) },</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ label: &quot;Stampa / PDF&quot;, onClick: () =&gt; window.print() }</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (route.view === &quot;commenti&quot;) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;titleEl.textContent = &quot;Commento continuo&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;app.innerHTML = `</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;card&quot; style=&quot;cursor:default;&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;title&quot;&gt;Commento continuo ai Vangeli&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;muted&quot;&gt;A sinistra il testo, a destra i tuoi commenti.&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${state.studi.map(s =&gt; `</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;card&quot; style=&quot;cursor:default;&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;ref&quot;&gt;${LIBRI[s.libro] || &quot;Altro&quot;} · ${s.riferimento}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;title&quot;&gt;${s.titolo}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;cols&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&gt;&lt;div class=&quot;col-label&quot;&gt;VANGELO&lt;/div&gt;&lt;div class=&quot;note-item&quot;&gt;${s.vangelo || &quot;Premi Genera studio con AI nella scheda.&quot;}&lt;/div&gt;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&gt;&lt;div class=&quot;col-label&quot;&gt;I MIEI COMMENTI&lt;/div&gt;${s.note.map(n =&gt; `&lt;div class=&quot;note-item&quot;&gt;${n.testo}&lt;/div&gt;`).join(&quot;&quot;) || '&lt;div class=&quot;muted&quot;&gt;Nessun commento.&lt;/div&gt;'}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`).join(&quot;&quot;)}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setActions([</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ label: &quot;Copia MD&quot;, onClick: () =&gt; {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const md = state.studi.map(s =&gt; `## ${s.titolo}\n${s.vangelo}\n` + s.note.map(n =&gt; `- ${n.testo}`).join(&quot;\n&quot;)).join(&quot;\n\n&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;navigator.clipboard?.writeText(md).then(() =&gt; toast(&quot;Markdown copiato&quot;));</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}},</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ label: &quot;Stampa / PDF&quot;, onClick: () =&gt; window.print() }</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (route.view === &quot;calendario&quot;) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;titleEl.textContent = &quot;Prossimi giorni&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const days = Array.from({ length: 7 }, (_, i) =&gt; {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const d = new Date(Date.now() + i * 86400000);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return d.toLocaleDateString(&quot;it-IT&quot;, { weekday: &quot;long&quot;, day: &quot;numeric&quot;, month: &quot;long&quot; });</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;app.innerHTML = days.map((label, i) =&gt; `</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;card&quot; onclick=&quot;navigate('studio', { ref: '${ESEMPI[i % ESEMPI.length]}' })&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;ref&quot;&gt;${i === 0 ? &quot;Oggi · &quot; : &quot;&quot;}${label}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;title&quot;&gt;${ESEMPI[i % ESEMPI.length]}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;muted&quot;&gt;Tocca per aprire e generare con AI&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`).join(&quot;&quot;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (route.view === &quot;cerca&quot;) {</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;titleEl.textContent = &quot;Cerca nell'archivio&quot;;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const q = (route.params.q || &quot;&quot;).toLowerCase();</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const libro = route.params.libro || 0;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const hits = state.studi.filter(s =&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(!libro || s.libro === libro) &amp;&amp;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(!q || `${s.riferimento} ${s.titolo} ${s.testo} ${s.note.map(n =&gt; n.testo).join(&quot; &quot;)}`.toLowerCase().includes(q))</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;);</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;app.innerHTML = `</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;card&quot; style=&quot;cursor:default;&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;input id=&quot;qInput&quot; type=&quot;text&quot; placeholder=&quot;Parola, brano o commento...&quot; value=&quot;${route.params.q || &quot;&quot;}&quot; /&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;chips&quot;&gt;${Object.entries(LIBRI).map(([id, lbl]) =&gt; `&lt;button class=&quot;chip ${Number(id)===libro?'active':''}&quot; data-lib=&quot;${id}&quot;&gt;${lbl}&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${hits.map(s =&gt; `</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;card&quot; onclick=&quot;navigate('studio', { id: '${s.id}' })&quot;&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;ref&quot;&gt;${s.riferimento}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class=&quot;title&quot;&gt;${s.titolo}&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`).join(&quot;&quot;) || '&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;muted&quot;&gt;Nessun risultato.&lt;/div&gt;&lt;/div&gt;'}</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`;</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById(&quot;qInput&quot;).oninput = (e) =&gt; { route.params.q = e.target.value; render(); document.getElementById(&quot;qInput&quot;).focus(); };</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;app.querySelectorAll(&quot;[data-lib]&quot;).forEach(el =&gt; el.onclick = () =&gt; { route.params.libro = Number(el.dataset.lib); render(); });</p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
-<p> &nbsp;&nbsp;&nbsp;}</p>
-<p>&nbsp;</p>
-<p> &nbsp;&nbsp;&nbsp;render();</p>
-<p> &nbsp;&lt;/script&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p>
+  <div class="topbar" id="topbar">
+    <button id="backBtn" aria-label="Indietro">‹</button>
+    <h1 id="topTitle">Lectio</h1>
+    <button id="settingsBtn" title="Chiave AI" style="font-size:15px;">⚙️</button>
+    <button id="exportJsonBtn" title="Backup JSON" style="font-size:12px;min-width:auto;padding:0 6px;">Backup</button>
+  </div>
+
+  <main class="wrap" id="app"></main>
+  <div class="actionbar" id="actionbar" style="display:none;"></div>
+  <div class="toast" id="toast" style="display:none;"></div>
+
+  <script>
+    const STORAGE_KEY = "lectio_local_v2";
+    const API_KEY_STORAGE = "lectio_gemini_key";
+    const ESEMPI = ["Lc 10,25-37", "Gv 3,16-21", "Mt 5,1-12", "Mc 1,14-20"];
+    const LIBRI = { 0: "Tutti", 1: "Matteo", 2: "Marco", 3: "Luca", 4: "Giovanni" };
+
+    const SEED = {
+      oggi: {
+        riferimento: "Lc 10,25-37",
+        liturgia: "Parabola del buon Samaritano (esempio iniziale)",
+        studio_id: "seed-lc-10"
+      },
+      studi: [
+        {
+          id: "seed-lc-10",
+          libro: 3,
+          riferimento: "Lc 10,25-37",
+          titolo: "Il buon Samaritano: chi è il mio prossimo?",
+          created_at: "2026-12-30",
+          vangelo: "Un dottore della Legge si alzò per metterlo alla prova... «Va' e anche tu fa' così».",
+          testo: "# Lc 10,25-37 — Il buon Samaritano
+
+## Contesto
+Dialogo in Luca sulla vita eterna e sul comandamento dell'amore.
+
+## Esegesi
+Il Samaritano non risponde alla domanda teorica («chi è?»), ma ribalta la prospettiva: «farsi prossimo».",
+          note: [{ id: "n1", created_at: "2026-12-30", testo: "Nota personale: fermarsi davanti a chi è ferito sulla strada." }]
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED));
+          return structuredClone(SEED);
+        }
+        return JSON.parse(raw);
+      } catch {
+        return structuredClone(SEED);
+      }
+    }
+
+    let state = loadState();
+    let route = { view: "home", params: {} };
+    let historyStack = [];
+
+    function getApiKey() { return (localStorage.getItem(API_KEY_STORAGE) || "").trim(); }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => (el.style.display = "none"), 2400);
+    }
+
+    function navigate(view, params = {}, push = true) {
+      if (push) historyStack.push(route);
+      route = { view, params };
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById("backBtn").onclick = () => {
+      if (historyStack.length) { route = historyStack.pop(); render(); }
+      else { navigate("home", {}, false); }
+    };
+    document.getElementById("settingsBtn").onclick = () => navigate("settings");
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "lectio-backup.json"; a.click();
+      URL.revokeObjectURL(url);
+      toast("Backup JSON scaricato");
+    };
+
+    function inferLibro(ref) {
+      const s = (ref || "").toLowerCase();
+      if (s.startsWith("mt")) return 1;
+      if (s.startsWith("mc")) return 2;
+      if (s.startsWith("lc")) return 3;
+      if (s.startsWith("gv") || s.startsWith("jn")) return 4;
+      return 0;
+    }
+
+    function renderMd(md) {
+      const esc = (t) => t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      return esc(md || "").split("
+").map(line => {
+        if (line.startsWith("### ")) return `<h3>${line.slice(4)}</h3>`;
+        if (line.startsWith("## ")) return `<h2>${line.slice(3)}</h2>`;
+        if (line.startsWith("# ")) return `<h1>${line.slice(2)}</h1>`;
+        if (line.startsWith("> ")) return `<blockquote>${line.slice(2)}</blockquote>`;
+        if (!line.trim()) return "";
+        return `<p>${line.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`;
+      }).join("");
+    }
+
+    function getOrCreateStudio(refOrId) {
+      let studio = state.studi.find(s => s.id === refOrId || s.riferimento.toLowerCase() === (refOrId || "").toLowerCase());
+      if (!studio) {
+        studio = {
+          id: "local-" + Date.now(),
+          libro: inferLibro(refOrId),
+          riferimento: refOrId || "Brano",
+          titolo: `Studio su ${refOrId || "Brano"}`,
+          created_at: new Date().toISOString().slice(0, 10),
+          vangelo: "",
+          testo: `# ${refOrId}
+
+Premi **Genera studio con AI** qui sopra per preparare contesto, usanze giudaiche, esegesi, Padri, Santi e Papi.`,
+          note: []
+        };
+        state.studi.unshift(studio);
+        saveState();
+      }
+      return studio;
+    }
+
+    async function generateWithGemini(studio, btnEl) {
+      const key = getApiKey();
+      if (!key) {
+        toast("Inserisci prima la tua chiave API in ⚙️");
+        navigate("settings");
+        return;
+      }
+      btnEl.disabled = true;
+      btnEl.textContent = "Sto preparando lo studio…";
+      try {
+        const prompt = `Sei un biblista e patrologo cattolico. Prepara in italiano uno studio completo del brano evangelico "${studio.riferimento}" per la Lectio Divina.
+Usa esattamente questa struttura Markdown:
+# ${studio.riferimento} — [Titolo breve del brano]
+
+## Testo del Vangelo
+> [Riassunto fedele o citazione breve del brano]
+
+## Contesto e usanze giudaiche
+[Contesto storico, geografico e usanze del tempo]
+
+## Esegesi
+[Analisi del testo, parole chiave greche/ebraiche, messaggio centrale]
+
+## Padri, Santi e Papi
+[Commenti pertinenti di Padri della Chiesa, Santi o Papi]
+
+## Spunti per la meditazione
+[2-3 domande concrete per la vita quotidiana]`;
+
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          }
+        );
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err?.error?.message || `Errore API (${res.status})`);
+        }
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error("Risposta vuota dall'IA.");
+
+        studio.testo = text;
+        const firstH1 = text.split("
+").find(l => l.startsWith("# "));
+        if (firstH1) studio.titolo = firstH1.slice(2).trim();
+        const quote = text.split("
+").find(l => l.startsWith("> "));
+        if (quote) studio.vangelo = quote.slice(2).trim();
+        saveState();
+        render();
+        toast("Studio generato e salvato!");
+      } catch (e) {
+        alert("Impossibile generare lo studio: " + e.message);
+        btnEl.disabled = false;
+        btnEl.textContent = "✨ Genera studio con AI";
+      }
+    }
+
+    function setActions(items) {
+      const bar = document.getElementById("actionbar");
+      if (!items || !items.length) { bar.style.display = "none"; return; }
+      bar.style.display = "flex";
+      bar.innerHTML = "";
+      items.forEach(it => {
+        const b = document.createElement("button");
+        b.className = "btn"; b.textContent = it.label; b.onclick = it.onClick;
+        bar.appendChild(b);
+      });
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      const titleEl = document.getElementById("topTitle");
+      setActions(null);
+
+      if (route.view === "settings") {
+        titleEl.textContent = "Impostazioni AI";
+        const hasKey = !!getApiKey();
+        app.innerHTML = `
+          <div class="card" style="cursor:default;">
+            <span class="status-badge ${hasKey ? "status-ok" : "status-off"}">
+              ${hasKey ? "Chiave AI salvata sul telefono" : "Chiave AI non ancora inserita"}
+            </span>
+            <div class="title">Chiave gratuita Google AI Studio (Gemini)</div>
+            <p class="muted">La chiave resta salvata <strong>solo</strong> nella memoria di questo iPhone e serve a generare gli studi direttamente dal browser, senza server e senza abbonamenti.</p>
+            <input id="apiKeyInput" type="password" placeholder="Incolla qui la chiave (es. AIza...)" value="${getApiKey()}" style="margin:10px 0;" />
+            <div style="display:flex;gap:8px;">
+              <button class="btn" id="saveKeyBtn" style="flex:1;">Salva chiave</button>
+              <button class="btn secondary" id="clearKeyBtn">Rimuovi</button>
+            </div>
+          </div>
+          <div class="card" style="cursor:default;">
+            <div class="title">Come ottenerla in 1 minuto</div>
+            <p class="muted">1. Apri <strong>aistudio.google.com</strong> con il tuo account Google.<br>2. Tocca <strong>Get API key</strong> → <strong>Create API key</strong>.<br>3. Copia il codice che inizia con <code>AIza...</code> e incollalo qui sopra.</p>
+          </div>
+        `;
+        document.getElementById("saveKeyBtn").onclick = () => {
+          localStorage.setItem(API_KEY_STORAGE, document.getElementById("apiKeyInput").value.trim());
+          toast("Chiave salvata in locale");
+          render();
+        };
+        document.getElementById("clearKeyBtn").onclick = () => {
+          localStorage.removeItem(API_KEY_STORAGE);
+          toast("Chiave rimossa");
+          render();
+        };
+      }
+
+      if (route.view === "home") {
+        titleEl.textContent = "Lectio";
+        const hasKey = !!getApiKey();
+        app.innerHTML = `
+          <div class="hero">
+            <div class="cross">✠</div>
+            <h2>Lectio</h2>
+            <p>Studio dei Vangeli con IA gratuita e archivio personale sul tuo iPhone</p>
+          </div>
+          ${!hasKey ? `<button class="row-link" id="setupBanner" style="background:#f5e6e0;border-color:#e2c6bb;"><span>⚙️ Inserisci la chiave AI gratuita</span><span>›</span></button>` : ""}
+          <button class="today" id="openToday" style="margin-top:10px;">
+            <div class="kicker">VANGELO DI OGGI</div>
+            <div class="ref">${state.oggi.riferimento}</div>
+            <div class="lit">${state.oggi.liturgia || ""}</div>
+          </button>
+          <button class="row-link" id="goCommenti"><span>Commento continuo ai Vangeli</span><span>›</span></button>
+          <div class="pair">
+            <button class="row-link" id="goCalendario"><span>Prossimi giorni</span></button>
+            <button class="row-link" id="goCerca"><span>Cerca</span></button>
+          </div>
+          <div class="section-title">Apri o genera un nuovo brano</div>
+          <div class="search-box">
+            <input id="refInput" placeholder="Es. Lc 10,25-37" />
+            <button class="btn" id="refGo">Apri</button>
+          </div>
+          <div class="chips">${ESEMPI.map(e => `<button class="chip" data-ex="${e}">${e}</button>`).join("")}</div>
+          <div class="section-title">Archivio (${state.studi.length})</div>
+          ${state.studi.map(s => `
+            <div class="card" data-id="${s.id}">
+              <div class="ref">${s.riferimento}</div>
+              <div class="title">${s.titolo}</div>
+              <div class="muted">${s.created_at} · ${s.note.length} note</div>
+            </div>
+          `).join("")}
+        `;
+        if (document.getElementById("setupBanner")) {
+          document.getElementById("setupBanner").onclick = () => navigate("settings");
+        }
+        document.getElementById("openToday").onclick = () => navigate("studio", { id: state.oggi.studio_id });
+        document.getElementById("goCommenti").onclick = () => navigate("commenti");
+        document.getElementById("goCalendario").onclick = () => navigate("calendario");
+        document.getElementById("goCerca").onclick = () => navigate("cerca");
+        document.getElementById("refGo").onclick = () => {
+          const v = document.getElementById("refInput").value.trim();
+          if (v.length >= 3) navigate("studio", { ref: v });
+        };
+        app.querySelectorAll("[data-ex]").forEach(el => el.onclick = () => {
+          document.getElementById("refInput").value = el.dataset.ex;
+        });
+        app.querySelectorAll(".card[data-id]").forEach(el => el.onclick = () => navigate("studio", { id: el.dataset.id }));
+      }
+
+      if (route.view === "studio") {
+        const s = getOrCreateStudio(route.params.id || route.params.ref);
+        titleEl.textContent = s.riferimento;
+        app.innerHTML = `
+          <div class="card" style="cursor:default;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <div class="ref">${s.riferimento} · ${s.created_at}</div>
+              <button class="btn" id="genAiBtn" style="padding:8px 14px;font-size:14px;">✨ Genera studio con AI</button>
+            </div>
+            <div class="md-body">${renderMd(s.testo)}</div>
+            <div class="section-title" style="font-size:16px;">Le mie note</div>
+            <div id="noteList">
+              ${s.note.map(n => `<div class="note-item"><div class="muted">${n.created_at}</div><div>${n.testo}</div></div>`).join("") || '<div class="muted">Nessuna nota ancora.</div>'}
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px;">
+              <input id="noteInput" type="text" placeholder="Scrivi un commento..." />
+              <button class="btn" id="addNote">Salva</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("genAiBtn").onclick = (e) => generateWithGemini(s, e.currentTarget);
+        document.getElementById("addNote").onclick = () => {
+          const inp = document.getElementById("noteInput");
+          const txt = inp.value.trim();
+          if (!txt) return;
+          s.note.push({ id: "n-" + Date.now(), created_at: new Date().toISOString().slice(0, 10), testo: txt });
+          saveState(); render(); toast("Nota salvata");
+        };
+        setActions([
+          { label: "Copia", onClick: () => navigator.clipboard?.writeText(s.testo).then(() => toast("Copiato")) },
+          { label: "Stampa / PDF", onClick: () => window.print() }
+        ]);
+      }
+
+      if (route.view === "commenti") {
+        titleEl.textContent = "Commento continuo";
+        app.innerHTML = `
+          <div class="card" style="cursor:default;">
+            <div class="title">Commento continuo ai Vangeli</div>
+            <div class="muted">A sinistra il testo, a destra i tuoi commenti.</div>
+          </div>
+          ${state.studi.map(s => `
+            <div class="card" style="cursor:default;">
+              <div class="ref">${LIBRI[s.libro] || "Altro"} · ${s.riferimento}</div>
+              <div class="title">${s.titolo}</div>
+              <div class="cols">
+                <div><div class="col-label">VANGELO</div><div class="note-item">${s.vangelo || "Premi Genera studio con AI nella scheda."}</div></div>
+                <div><div class="col-label">I MIEI COMMENTI</div>${s.note.map(n => `<div class="note-item">${n.testo}</div>`).join("") || '<div class="muted">Nessun commento.</div>'}</div>
+              </div>
+            </div>
+          `).join("")}
+        `;
+        setActions([
+          { label: "Copia MD", onClick: () => {
+            const md = state.studi.map(s => `## ${s.titolo}
+${s.vangelo}
+` + s.note.map(n => `- ${n.testo}`).join("
+")).join("
+
+");
+            navigator.clipboard?.writeText(md).then(() => toast("Markdown copiato"));
+          }},
+          { label: "Stampa / PDF", onClick: () => window.print() }
+        ]);
+      }
+
+      if (route.view === "calendario") {
+        titleEl.textContent = "Prossimi giorni";
+        const days = Array.from({ length: 7 }, (_, i) => {
+          const d = new Date(Date.now() + i * 86400000);
+          return d.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+        });
+        app.innerHTML = days.map((label, i) => `
+          <div class="card" onclick="navigate('studio', { ref: '${ESEMPI[i % ESEMPI.length]}' })">
+            <div class="ref">${i === 0 ? "Oggi · " : ""}${label}</div>
+            <div class="title">${ESEMPI[i % ESEMPI.length]}</div>
+            <div class="muted">Tocca per aprire e generare con AI</div>
+          </div>
+        `).join("");
+      }
+
+      if (route.view === "cerca") {
+        titleEl.textContent = "Cerca nell'archivio";
+        const q = (route.params.q || "").toLowerCase();
+        const libro = route.params.libro || 0;
+        const hits = state.studi.filter(s =>
+          (!libro || s.libro === libro) &&
+          (!q || `${s.riferimento} ${s.titolo} ${s.testo} ${s.note.map(n => n.testo).join(" ")}`.toLowerCase().includes(q))
+        );
+        app.innerHTML = `
+          <div class="card" style="cursor:default;">
+            <input id="qInput" type="text" placeholder="Parola, brano o commento..." value="${route.params.q || ""}" />
+            <div class="chips">${Object.entries(LIBRI).map(([id, lbl]) => `<button class="chip ${Number(id)===libro?'active':''}" data-lib="${id}">${lbl}</button>`).join("")}</div>
+          </div>
+          ${hits.map(s => `
+            <div class="card" onclick="navigate('studio', { id: '${s.id}' })">
+              <div class="ref">${s.riferimento}</div>
+              <div class="title">${s.titolo}</div>
+            </div>
+          `).join("") || '<div class="card"><div class="muted">Nessun risultato.</div></div>'}
+        `;
+        document.getElementById("qInput").oninput = (e) => { route.params.q = e.target.value; render(); document.getElementById("qInput").focus(); };
+        app.querySelectorAll("[data-lib]").forEach(el => el.onclick = () => { route.params.libro = Number(el.dataset.lib); render(); });
+      }
+    }
+
+    render();
+  </script>
 </body>
 </html>

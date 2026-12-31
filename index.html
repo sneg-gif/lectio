@@ -155,11 +155,11 @@
           id: "seed-lc-10",
           libro: 3,
           riferimento: "Lc 10,25-37",
-          titolo: "Il buon Samaritano: chi e il mio prossimo?",
+          titolo: "Il buon Samaritano: chi è il mio prossimo?",
           created_at: new Date().toISOString().slice(0, 10),
-          vangelo: "Un dottore della Legge si alzo per metterlo alla prova... «Va' e anche tu fa' cosi».",
-          testo: "# Lc 10,25-37 — Il buon Samaritano\n\n## Contesto\nDialogo in Luca sulla vita eterna e sul comandamento dell'amore.\n\n## Esegesi\nIl Samaritano non risponde alla domanda teorica («chi e?»), ma ribalta la prospettiva: «farsi prossimo».",
-          note: [{ id: "n1", created_at: new Date().toISOString().slice(0, 10), testo: "Nota personale: fermarsi davanti a chi e ferito sulla strada." }]
+          vangelo: "Un dottore della Legge si alzò per metterlo alla prova... «Va' e anche tu fa' così».",
+          testo: "# Lc 10,25-37 — Il buon Samaritano\n\n## Contesto\nDialogo in Luca sulla vita eterna e sul comandamento dell'amore.\n\n## Esegesi\nIl Samaritano non risponde alla domanda teorica («chi è?»), ma ribalta la prospettiva: «farsi prossimo».",
+          note: [{ id: "n1", created_at: new Date().toISOString().slice(0, 10), testo: "Nota personale: fermarsi davanti a chi è ferito sulla strada." }]
         }
       ]
     };
@@ -275,7 +275,7 @@ Usa esattamente questa struttura Markdown:
 [2-3 domande concrete per la vita quotidiana]`;
 
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(key)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },

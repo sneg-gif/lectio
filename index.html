@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Lectio</title>
@@ -38,7 +39,8 @@
       background: var(--veil); border-bottom: 1px solid var(--divider);
     }
     .topbar button {
-      background: none; border: 0; color: var(--ink); font-size: 18px; display: inline-flex; align-items: center; justify-content: center;
+      background: none; border: 0; color: var(--ink); font-size: 18px;
+      display: inline-flex; align-items: center; justify-content: center;
       min-width: 44px; height: 44px; cursor: pointer; border-radius: 10px;
     }
     .topbar h1 { flex: 1; margin: 0; text-align: center; font-size: 16px; font-weight: 600; }
@@ -126,10 +128,10 @@
 </head>
 <body>
   <div class="topbar" id="topbar">
-    <button id="backBtn" aria-label="Indietro">‹</button>
+    <button id="backBtn" type="button" aria-label="Indietro">‹</button>
     <h1 id="topTitle">Lectio</h1>
-    <button id="settingsBtn" title="Chiave AI">⚙️</button>
-    <button id="exportJsonBtn" title="Backup JSON" style="font-size:12px;min-width:auto;padding:0 6px;">Backup</button>
+    <button id="settingsBtn" type="button" title="Chiave AI">⚙️</button>
+    <button id="exportJsonBtn" type="button" title="Backup JSON" style="font-size:12px;min-width:auto;padding:0 6px;">Backup</button>
   </div>
 
   <main class="wrap" id="app"></main>
@@ -153,25 +155,30 @@
           id: "seed-lc-10",
           libro: 3,
           riferimento: "Lc 10,25-37",
-          titolo: "Il buon Samaritano: chi è il mio prossimo?",
+          titolo: "Il buon Samaritano: chi e il mio prossimo?",
           created_at: new Date().toISOString().slice(0, 10),
-          vangelo: "Un dottore della Legge si alzò per metterlo alla prova... «Va' e anche tu fa' così».",
-          testo: "# Lc 10,25-37 — Il buon Samaritano\n\n## Contesto\nDialogo in Luca sulla vita eterna e sul comandamento dell'amore.\n\n## Esegesi\nIl Samaritano non risponde alla domanda teorica («chi è?»), ma ribalta la prospettiva: «farsi prossimo».",
-          note: [{ id: "n1", created_at: new Date().toISOString().slice(0, 10), testo: "Nota personale: fermarsi davanti a chi è ferito sulla strada." }]
+          vangelo: "Un dottore della Legge si alzo per metterlo alla prova... «Va' e anche tu fa' cosi».",
+          testo: "# Lc 10,25-37 — Il buon Samaritano\n\n## Contesto\nDialogo in Luca sulla vita eterna e sul comandamento dell'amore.\n\n## Esegesi\nIl Samaritano non risponde alla domanda teorica («chi e?»), ma ribalta la prospettiva: «farsi prossimo».",
+          note: [{ id: "n1", created_at: new Date().toISOString().slice(0, 10), testo: "Nota personale: fermarsi davanti a chi e ferito sulla strada." }]
         }
       ]
     };
+
+    function cloneSeed() {
+      return JSON.parse(JSON.stringify(SEED));
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED));
-          return structuredClone(SEED);
+          const initial = cloneSeed();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+          return initial;
         }
         return JSON.parse(raw);
       } catch {
-        return structuredClone(SEED);
+        return cloneSeed();
       }
     }
 
@@ -187,7 +194,7 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => (el.style.display = "none"), 2400);
+      toast._t = setTimeout(() => { el.style.display = "none"; }, 2400);
     }
 
     function navigate(view, params = {}, push = true) {
@@ -245,7 +252,8 @@
         return;
       }
       btnEl.disabled = true;
-      btnEl.querySelector("span") ? btnEl.querySelector("span").textContent = "Sto preparando…" : btnEl.textContent = "Sto preparando…";
+      const span = btnEl.querySelector("span");
+      if (span) span.textContent = "Sto preparando…";
       try {
         const prompt = `Sei un biblista e patrologo cattolico. Prepara in italiano uno studio completo del brano evangelico "${studio.riferimento}" per la Lectio Divina.
 Usa esattamente questa struttura Markdown:
@@ -304,32 +312,34 @@ Usa esattamente questa struttura Markdown:
       bar.innerHTML = "";
       items.forEach(it => {
         const b = document.createElement("button");
-        b.className = "btn"; b.textContent = it.label; b.onclick = it.onClick;
+        b.className = "btn";
+        b.type = "button";
+        b.textContent = it.label;
+        b.onclick = it.onClick;
         bar.appendChild(b);
       });
     }
+
+    document.getElementById("backBtn").onclick = () => {
+      if (historyStack.length) { route = historyStack.pop(); render(); }
+      else { navigate("home", {}, false); }
+    };
+
+    document.getElementById("settingsBtn").onclick = () => navigate("settings");
+
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "lectio-backup.json"; a.click();
+      URL.revokeObjectURL(url);
+      toast("Backup JSON scaricato");
+    };
 
     function render() {
       const app = document.getElementById("app");
       const titleEl = document.getElementById("topTitle");
       setActions(null);
-
-      // Associa i bottoni fissi
-      document.getElementById("backBtn").onclick = () => {
-        if (historyStack.length) { route = historyStack.pop(); render(); }
-        else { navigate("home", {}, false); }
-      };
-      
-      document.getElementById("settingsBtn").onclick = () => navigate("settings");
-      
-      document.getElementById("exportJsonBtn").onclick = () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url; a.download = "lectio-backup.json"; a.click();
-        URL.revokeObjectURL(url);
-        toast("Backup JSON scaricato");
-      };
 
       if (route.view === "settings") {
         titleEl.textContent = "Impostazioni AI";
@@ -339,17 +349,13 @@ Usa esattamente questa struttura Markdown:
             <span class="status-badge ${hasKey ? "status-ok" : "status-off"}">
               ${hasKey ? "Chiave AI salvata sul telefono" : "Chiave AI non ancora inserita"}
             </span>
-            <div class="title">Chiave gratuita Google AI Studio (Gemini)</div>
-            <p class="muted">La chiave resta salvata <strong>solo</strong> nella memoria di questo iPhone e serve a generare gli studi direttamente dal browser, senza server e senza abbonamenti.</p>
-            <input id="apiKeyInput" type="password" placeholder="Incolla qui la chiave (es. AIza...)" value="${getApiKey()}" style="margin:10px 0;" />
+            <div class="title">Chiave Google AI Studio (Gemini)</div>
+            <p class="muted">La chiave resta salvata <strong>solo</strong> nella memoria di questo dispositivo e serve a generare gli studi direttamente dal browser.</p>
+            <input id="apiKeyInput" type="password" placeholder="Incolla qui la chiave API" value="${getApiKey()}" style="margin:10px 0;" />
             <div style="display:flex;gap:8px;">
-              <button class="btn" id="saveKeyBtn" style="flex:1;">Salva chiave</button>
-              <button class="btn secondary" id="clearKeyBtn">Rimuovi</button>
+              <button class="btn" type="button" id="saveKeyBtn" style="flex:1;">Salva chiave</button>
+              <button class="btn secondary" type="button" id="clearKeyBtn">Rimuovi</button>
             </div>
-          </div>
-          <div class="card" style="cursor:default;">
-            <div class="title">Come ottenerla in 1 minuto</div>
-            <p class="muted">1. Apri <strong>aistudio.google.com</strong> con il tuo account Google.<br>2. Tocca <strong>Get API key</strong> → <strong>Create API key</strong>.<br>3. Copia il codice che inizia con <code>AIza...</code> e incollalo qui sopra.</p>
           </div>
         `;
         document.getElementById("saveKeyBtn").onclick = () => {
@@ -371,25 +377,25 @@ Usa esattamente questa struttura Markdown:
           <div class="hero">
             <div class="cross">✠</div>
             <h2>Lectio</h2>
-            <p>Studio dei Vangeli con IA gratuita e archivio personale sul tuo iPhone</p>
+            <p>Studio dei Vangeli con IA e archivio personale locale</p>
           </div>
-          ${!hasKey ? `<button class="row-link" id="setupBanner" style="background:#f5e6e0;border-color:#e2c6bb;"><span>⚙️ Inserisci la chiave AI gratuita</span><span>›</span></button>` : ""}
-          <button class="today" id="openToday" style="margin-top:10px;">
+          ${!hasKey ? `<button class="row-link" type="button" id="setupBanner" style="background:#f5e6e0;border-color:#e2c6bb;"><span>⚙️ Inserisci la chiave AI</span><span>›</span></button>` : ""}
+          <button class="today" type="button" id="openToday" style="margin-top:10px;">
             <div class="kicker">VANGELO DI OGGI</div>
             <div class="ref">${state.oggi.riferimento}</div>
             <div class="lit">${state.oggi.liturgia || ""}</div>
           </button>
-          <button class="row-link" id="goCommenti"><span>Commento continuo ai Vangeli</span><span>›</span></button>
+          <button class="row-link" type="button" id="goCommenti"><span>Commento continuo ai Vangeli</span><span>›</span></button>
           <div class="pair">
-            <button class="row-link" id="goCalendario"><span>Prossimi giorni</span></button>
-            <button class="row-link" id="goCerca"><span>Cerca</span></button>
+            <button class="row-link" type="button" id="goCalendario"><span>Prossimi giorni</span></button>
+            <button class="row-link" type="button" id="goCerca"><span>Cerca</span></button>
           </div>
           <div class="section-title">Apri o genera un nuovo brano</div>
           <div class="search-box">
             <input id="refInput" placeholder="Es. Lc 10,25-37" />
-            <button class="btn" id="refGo">Apri</button>
+            <button class="btn" type="button" id="refGo">Apri</button>
           </div>
-          <div class="chips">${ESEMPI.map(e => `<button class="chip" data-ex="${e}">${e}</button>`).join("")}</div>
+          <div class="chips">${ESEMPI.map(e => `<button class="chip" type="button" data-ex="${e}">${e}</button>`).join("")}</div>
           <div class="section-title">Archivio (${state.studi.length})</div>
           ${state.studi.map(s => `
             <div class="card" data-id="${s.id}">
@@ -410,10 +416,12 @@ Usa esattamente questa struttura Markdown:
           const v = document.getElementById("refInput").value.trim();
           if (v.length >= 3) navigate("studio", { ref: v });
         };
-        app.querySelectorAll("[data-ex]").forEach(el => el.onclick = () => {
-          document.getElementById("refInput").value = el.dataset.ex;
+        app.querySelectorAll("[data-ex]").forEach(el => {
+          el.onclick = () => { document.getElementById("refInput").value = el.dataset.ex; };
         });
-        app.querySelectorAll(".card[data-id]").forEach(el => el.onclick = () => navigate("studio", { id: el.dataset.id }));
+        app.querySelectorAll(".card[data-id]").forEach(el => {
+          el.onclick = () => navigate("studio", { id: el.dataset.id });
+        });
       }
 
       if (route.view === "studio") {
@@ -423,7 +431,7 @@ Usa esattamente questa struttura Markdown:
           <div class="card" style="cursor:default;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
               <div class="ref">${s.riferimento} · ${s.created_at}</div>
-              <button class="btn" id="genAiBtn"><span>✨ Genera studio con AI</span></button>
+              <button class="btn" type="button" id="genAiBtn"><span>✨ Genera studio con AI</span></button>
             </div>
             <div class="md-body">${renderMd(s.testo)}</div>
             <div class="section-title" style="font-size:16px;">Le mie note</div>
@@ -432,7 +440,7 @@ Usa esattamente questa struttura Markdown:
             </div>
             <div style="margin-top:10px;display:flex;gap:8px;">
               <input id="noteInput" type="text" placeholder="Scrivi un commento..." />
-              <button class="btn" id="addNote">Salva</button>
+              <button class="btn" type="button" id="addNote">Salva</button>
             </div>
           </div>
         `;
@@ -484,12 +492,15 @@ Usa esattamente questa struttura Markdown:
           return d.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
         });
         app.innerHTML = days.map((label, i) => `
-          <div class="card" onclick="navigate('studio', { ref: '${ESEMPI[i % ESEMPI.length]}' })">
+          <div class="card" data-ref="${ESEMPI[i % ESEMPI.length]}">
             <div class="ref">${i === 0 ? "Oggi · " : ""}${label}</div>
             <div class="title">${ESEMPI[i % ESEMPI.length]}</div>
             <div class="muted">Tocca per aprire e generare con AI</div>
           </div>
         `).join("");
+        app.querySelectorAll(".card[data-ref]").forEach(el => {
+          el.onclick = () => navigate("studio", { ref: el.dataset.ref });
+        });
       }
 
       if (route.view === "cerca") {
@@ -503,17 +514,31 @@ Usa esattamente questa struttura Markdown:
         app.innerHTML = `
           <div class="card" style="cursor:default;">
             <input id="qInput" type="text" placeholder="Parola, brano o commento..." value="${route.params.q || ""}" />
-            <div class="chips">${Object.entries(LIBRI).map(([id, lbl]) => `<button class="chip ${Number(id)===libro?'active':''}" data-lib="${id}">${lbl}</button>`).join("")}</div>
+            <div class="chips">${Object.entries(LIBRI).map(([id, lbl]) => `<button class="chip ${Number(id)===libro?'active':''}" type="button" data-lib="${id}">${lbl}</button>`).join("")}</div>
           </div>
           ${hits.map(s => `
-            <div class="card" onclick="navigate('studio', { id: '${s.id}' })">
+            <div class="card" data-id="${s.id}">
               <div class="ref">${s.riferimento}</div>
               <div class="title">${s.titolo}</div>
             </div>
           `).join("") || '<div class="card"><div class="muted">Nessun risultato.</div></div>'}
         `;
-        document.getElementById("qInput").oninput = (e) => { route.params.q = e.target.value; render(); document.getElementById("qInput").focus(); };
-        app.querySelectorAll("[data-lib]").forEach(el => el.onclick = () => { route.params.libro = Number(el.dataset.lib); render(); });
+        const qInput = document.getElementById("qInput");
+        qInput.oninput = (e) => {
+          route.params.q = e.target.value;
+          render();
+          const nextInput = document.getElementById("qInput");
+          if (nextInput) {
+            nextInput.focus();
+            nextInput.setSelectionRange(nextInput.value.length, nextInput.value.length);
+          }
+        };
+        app.querySelectorAll("[data-lib]").forEach(el => {
+          el.onclick = () => { route.params.libro = Number(el.dataset.lib); render(); };
+        });
+        app.querySelectorAll(".card[data-id]").forEach(el => {
+          el.onclick = () => navigate("studio", { id: el.dataset.id });
+        });
       }
     }
 

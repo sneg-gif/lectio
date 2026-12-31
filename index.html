@@ -255,24 +255,13 @@
       const span = btnEl.querySelector("span");
       if (span) span.textContent = "Sto preparando…";
       try {
-        const prompt = `Sei un biblista e patrologo cattolico. Prepara in italiano uno studio completo del brano evangelico "${studio.riferimento}" per la Lectio Divina.
-Usa esattamente questa struttura Markdown:
-# ${studio.riferimento} — [Titolo breve del brano]
+        const prompt = `Sei un biblista cattolico. Prepara una riflessione approfondita sul brano del Vangelo: ${studio.riferimento}.
 
-## Testo del Vangelo
-> [Riassunto fedele o citazione breve del brano]
-
-## Contesto e usanze giudaiche
-[Contesto storico, geografico e usanze del tempo]
-
-## Esegesi
-[Analisi del testo, parole chiave greche/ebraiche, messaggio centrale]
-
-## Padri, Santi e Papi
-[Commenti pertinenti di Padri della Chiesa, Santi o Papi]
-
-## Spunti per la meditazione
-[2-3 domande concrete per la vita quotidiana]`;
+Struttura la risposta in questo modo:
+1. Contesto e usanze
+2. Esegesi del testo
+3. Commento spirituale
+4. Due domande concrete per la vita quotidiana`;
 
         const res = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`,
@@ -291,10 +280,7 @@ Usa esattamente questa struttura Markdown:
         if (!text) throw new Error("Risposta vuota dall'IA.");
 
         studio.testo = text;
-        const firstH1 = text.split("\n").find(l => l.startsWith("# "));
-        if (firstH1) studio.titolo = firstH1.slice(2).trim();
-        const quote = text.split("\n").find(l => l.startsWith("> "));
-        if (quote) studio.vangelo = quote.slice(2).trim();
+        studio.titolo = "Riflessione su " + studio.riferimento;
         saveState();
         render();
         toast("Studio generato e salvato!");
@@ -350,7 +336,7 @@ Usa esattamente questa struttura Markdown:
               ${hasKey ? "Chiave AI salvata sul telefono" : "Chiave AI non ancora inserita"}
             </span>
             <div class="title">Chiave Google AI Studio (Gemini)</div>
-            <p class="muted">La chiave resta salvata <strong>solo</strong> nella memoria di questo dispositivo e serve a generare gli studi direttamente dal browser.</p>
+            <p class="muted">La chiave resta salvata <strong>solo</strong> nella memoria di questo dispositivo.</p>
             <input id="apiKeyInput" type="password" placeholder="Incolla qui la chiave API" value="${getApiKey()}" style="margin:10px 0;" />
             <div style="display:flex;gap:8px;">
               <button class="btn" type="button" id="saveKeyBtn" style="flex:1;">Salva chiave</button>
